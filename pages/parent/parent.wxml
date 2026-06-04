@@ -1,0 +1,72 @@
+<view class="page">
+  <view class="section parent-head">
+    <view class="parent-copy">
+      <view class="section-title">家长报告</view>
+      <view class="muted">这里只记录本机学习进度、错题和薄弱项，方便家长安排第二天复习。</view>
+    </view>
+    <image class="parent-image" src="/assets/images/review-notebook.jpg" mode="aspectFill"></image>
+  </view>
+
+  <view class="section profile-card">
+    <view class="section-title">孩子称呼</view>
+    <view class="input-row">
+      <input class="nickname-input" value="{{nicknameDraft}}" bindinput="onNicknameInput" placeholder="小朋友" />
+      <button class="secondary-btn save-btn" bindtap="saveProfile">保存</button>
+    </view>
+  </view>
+
+  <view class="section stats-card">
+    <view class="section-title">{{progress.profile.nickname}}的学习概览</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-number">{{stats.completedSubjectCount}}</view>
+        <view class="muted">完成板块</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-number">{{stats.percent}}%</view>
+        <view class="muted">整体进度</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-number">{{stats.activeMistakeCount}}</view>
+        <view class="muted">待复习</view>
+      </view>
+    </view>
+    <view class="weak-line">当前薄弱项：{{stats.weakSubject}}</view>
+  </view>
+
+  <view class="section history-card">
+    <view class="section-title">最近打卡</view>
+    <view class="empty small-empty" wx:if="{{stats.recentHistory.length === 0}}">
+      暂无打卡记录。
+    </view>
+    <view class="history-row" wx:for="{{stats.recentHistory}}" wx:key="completedAt">
+      <view>
+        <view class="history-title">第{{item.day}}课 · {{item.subjectName}}</view>
+        <view class="muted">{{item.completedAt}}</view>
+      </view>
+      <view class="history-score">{{item.score}} / {{item.total}}</view>
+    </view>
+  </view>
+
+  <view class="section share-card">
+    <view class="section-title">学习报告</view>
+    <view class="muted">可以自愿分享学习进度给家人或同伴家长，分享不会影响内容解锁。</view>
+    <button class="primary-btn share-btn" open-type="share">分享报告</button>
+  </view>
+
+  <view class="section feedback-card">
+    <view class="row-between feedback-row-main">
+      <view class="feedback-copy">
+        <view class="section-title">意见建议</view>
+        <view class="muted">记录使用感受、课程问题和想改进的地方。</view>
+      </view>
+      <button class="secondary-btn feedback-btn" bindtap="openFeedback">去填写</button>
+    </view>
+  </view>
+
+  <view class="section reset-card">
+    <view class="section-title">重新开始</view>
+    <view class="muted">需要重新从第1课学起时，可以清空本机进度。</view>
+    <button class="quiet-btn reset-btn" bindtap="resetProgress">重置进度</button>
+  </view>
+</view>

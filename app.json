@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/plan/plan",
+    "pages/mistakes/mistakes",
+    "pages/parent/parent",
+    "pages/feedback/feedback",
+    "pages/lesson/lesson",
+    "pages/quiz/quiz",
+    "pages/placement/placement"
+  ],
+  "window": {
+    "navigationBarTitleText": "幼小衔接",
+    "navigationBarBackgroundColor": "#F8F5EF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F8F5EF"
+  },
+  "tabBar": {
+    "color": "#6F7480",
+    "selectedColor": "#2F7D5C",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/plan/plan",
+        "text": "计划"
+      },
+      {
+        "pagePath": "pages/mistakes/mistakes",
+        "text": "错题"
+      },
+      {
+        "pagePath": "pages/parent/parent",
+        "text": "家长"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,50 @@
+<view class="page placement-page">
+  <view class="section placement-head">
+    <view class="tag tag-green">{{subjectName}}</view>
+    <view class="placement-title">选择学习起点</view>
+    <view class="muted">可以从零开始，也可以选阶段；不确定就做下面的简单测评。</view>
+    <button class="primary-btn zero-btn" bindtap="startFromZero">从零开始</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">手动选择阶段</view>
+    <view class="stage-card" wx:for="{{stages}}" wx:key="day" data-day="{{item.day}}" bindtap="chooseStage">
+      <view class="row-between">
+        <view class="stage-name">{{item.name}}</view>
+        <view class="tag">第{{item.day}}课</view>
+      </view>
+      <view class="muted">{{item.title}}</view>
+      <view class="stage-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">简单测评推荐</view>
+    <view class="muted">共 {{quiz.length}} 题，做完后推荐从哪个阶段开始。</view>
+    <view class="placement-question" wx:for="{{quiz}}" wx:key="id">
+      <view class="question-title">{{index + 1}}. {{item.prompt}}</view>
+      <button class="sound-btn" wx:if="{{item.audioSrc}}" data-src="{{item.audioSrc}}" bindtap="playAudio">▶ 听发音</button>
+      <view class="option-list">
+        <view
+          wx:for="{{item.options}}"
+          wx:for-item="option"
+          wx:key="*this"
+          data-id="{{item.id}}"
+          data-option="{{option}}"
+          bindtap="chooseOption"
+          class="option {{item.selected === option ? 'option-selected' : ''}}"
+        >
+          {{option}}
+        </view>
+      </view>
+    </view>
+    <button class="primary-btn submit-btn" bindtap="submitPlacement">提交测评</button>
+  </view>
+
+  <view class="section result-card" wx:if="{{resultShown}}">
+    <view class="result-title">测评结果</view>
+    <view class="result-score">{{score}} / {{quiz.length}}</view>
+    <view class="muted">建议从第{{recommendedDay}}课开始：{{recommendedTitle}}</view>
+    <button class="primary-btn submit-btn" bindtap="useRecommendation">采用推荐起点</button>
+  </view>
+</view>

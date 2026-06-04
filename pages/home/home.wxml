@@ -1,0 +1,103 @@
+<view class="page">
+  <view class="home-hero">
+    <image class="hero-image" src="/assets/images/home-hero.jpg" mode="aspectFill"></image>
+    <view class="hero-shade"></view>
+    <view class="hero-top">
+      <view>
+        <view class="eyebrow">8周幼小衔接</view>
+        <view class="hero-title">今日分科带学</view>
+      </view>
+      <view class="hero-day">4科</view>
+    </view>
+    <view class="hero-subtitle">{{lesson.theme}}</view>
+    <view class="progress-wrap">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+      </view>
+      <view class="progress-text">已完成 {{stats.completedSubjectCount}} / {{stats.totalSubjectCount}} 个板块</view>
+    </view>
+  </view>
+
+  <view class="section today-card">
+    <view class="row-between">
+      <view>
+        <view class="section-title">四科独立学习</view>
+        <view class="muted">每个板块先选择起点，也可以做简单测评推荐阶段。每科约 15 分钟。</view>
+      </view>
+      <view class="tag tag-green" wx:if="{{completedToday}}">今日完成</view>
+      <view class="tag tag-yellow" wx:else>进行中</view>
+    </view>
+
+    <view class="subject-list">
+      <view class="subject-item" wx:for="{{subjects}}" wx:key="subject">
+        <view class="subject-icon {{item.subject}}">{{item.icon}}</view>
+        <view class="subject-body">
+          <view class="row-between">
+            <view class="subject-name">{{item.subjectName}}</view>
+            <view class="tag tag-green" wx:if="{{item.completed}}">已完成</view>
+            <view class="tag tag-yellow" wx:elif="{{!item.ready}}">未设置</view>
+            <view class="tag" wx:else>第{{item.currentDay}}课</view>
+          </view>
+          <view class="subject-goal">{{item.goal}}</view>
+          <view class="subject-final">目标：{{item.finalGoal}}</view>
+          <view class="subject-time">{{item.theme}}</view>
+          <view class="subject-actions">
+            <button class="primary-btn subject-btn" data-subject="{{item.subject}}" bindtap="startLesson">{{item.actionText}}</button>
+            <button class="secondary-btn quiz-btn" wx:if="{{item.ready}}" data-subject="{{item.subject}}" bindtap="startQuiz">小测</button>
+            <button class="secondary-btn quiz-btn" wx:else data-subject="{{item.subject}}" bindtap="setupSubject">测评</button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section review-card" wx:if="{{reviewCount > 0}}">
+    <view class="row-between">
+      <view>
+        <view class="section-title">待复习错题</view>
+        <view class="muted">对应科目的小测前会自动加入 {{reviewCount}} 道错题复习。</view>
+      </view>
+      <button class="quiet-btn" bindtap="openMistakes">查看</button>
+    </view>
+  </view>
+
+  <view class="section report-card">
+    <view class="section-title">本阶段观察</view>
+    <view class="report-grid">
+      <view class="report-item">
+        <view class="report-number">{{stats.percent}}%</view>
+        <view class="muted">整体进度</view>
+      </view>
+      <view class="report-item">
+        <view class="report-number">{{stats.activeMistakeCount}}</view>
+        <view class="muted">待复习错题</view>
+      </view>
+      <view class="report-item">
+        <view class="report-number small">{{stats.weakSubject}}</view>
+        <view class="muted">当前薄弱项</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section complete-card" wx:if="{{allDone}}">
+    <view class="section-title">8周计划已完成</view>
+    <view class="muted">可以继续用错题本复习，也可以重置进度重新开始。</view>
+  </view>
+
+  <view class="intro-mask" wx:if="{{showIntroModal}}">
+    <view class="intro-dialog">
+      <view class="tag tag-green">给您的一点说明</view>
+      <view class="intro-title">这是一份陪孩子慢慢开始的带学计划</view>
+      <view class="intro-text">
+        这个小程序不是让您把手机交给孩子自主刷题的工具，而是为您提供幼小衔接的学习计划、教案步骤和带学建议。
+      </view>
+      <view class="intro-text">
+        我们希望把屏幕时间尽量留给您查看步骤，孩子只做少量点选小测。更重要的是，让您能陪在孩子身边，一起听一听、读一读、算一算，慢慢了解孩子学到哪一课、哪里还需要复习。
+      </view>
+      <view class="intro-text">
+        目前所有内容均免费使用，不含广告，也没有任何收费项目。若使用中有不顺手或希望改进的地方，也欢迎您在“家长-意见建议”里告诉我们，帮助它一点点变得更好。
+      </view>
+      <button class="primary-btn intro-btn" bindtap="closeIntroModal">我知道了，开始陪学</button>
+    </view>
+  </view>
+</view>

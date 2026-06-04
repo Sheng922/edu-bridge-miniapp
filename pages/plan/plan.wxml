@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="section plan-head">
+    <view class="section-title">8周学习地图</view>
+    <view class="muted">四个板块独立进度。每科可从不同阶段开始，未到阶段的内容会显示为待解锁或已跳过。</view>
+    <view class="plan-progress">
+      <view class="plan-number">{{stats.completedSubjectCount}}</view>
+      <view class="muted">已完成板块 / {{stats.totalSubjectCount}}</view>
+    </view>
+  </view>
+
+  <view class="section week-card" wx:for="{{weeks}}" wx:key="week">
+    <view class="week-title">第 {{item.week}} 周</view>
+    <view class="week-topic">拼音：{{item.pinyinTopic}}</view>
+    <view class="week-topic">数学：{{item.mathTopic}}</view>
+    <view class="day-grid">
+      <view
+        wx:for="{{item.days}}"
+        wx:for-item="day"
+        wx:key="day"
+        data-day="{{day.day}}"
+        bindtap="openDay"
+        class="day-cell {{day.completed ? 'day-done' : ''}} {{day.current ? 'day-current' : ''}} {{!day.unlocked ? 'day-locked' : ''}}"
+      >
+        <view class="day-index">第{{day.day}}课</view>
+        <view class="day-mode">{{day.modeText}}</view>
+        <view class="subject-dots">
+          <view
+            wx:for="{{day.subjects}}"
+            wx:for-item="subject"
+            wx:key="subject"
+            class="subject-dot {{subject.completed ? 'subject-dot-done' : ''}}"
+          ></view>
+        </view>
+        <view class="day-status">{{day.statusText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

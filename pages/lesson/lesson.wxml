@@ -1,0 +1,86 @@
+<view class="page lesson-page">
+  <view class="section lesson-head">
+    <image class="lesson-image" src="/assets/images/lesson-table.jpg" mode="aspectFill"></image>
+    <view class="row-between">
+      <view>
+        <view class="tag tag-green">第{{lesson.day}}课</view>
+        <view class="lesson-title">{{lesson.title}}</view>
+      </view>
+      <view class="tag tag-coral" wx:if="{{completed}}">已完成</view>
+      <view class="tag tag-yellow" wx:else>{{lesson.duration}}</view>
+    </view>
+    <view class="muted theme">{{lesson.theme}}</view>
+  </view>
+
+  <view class="section locked-card" wx:if="{{locked}}">
+    <view class="section-title">内容还未解锁</view>
+    <view class="muted">完成前一课的小测和打卡后，会自动开放下一课的完整教案。</view>
+    <button class="primary-btn locked-btn" bindtap="goHome">回到今日</button>
+  </view>
+
+  <block wx:else>
+    <view class="section review-note" wx:if="{{reviewCount > 0}}">
+      <view class="section-title">本科会先复习错题</view>
+      <view class="muted">小测会自动加入 {{reviewCount}} 道{{lesson.subjectName}}错题，答对后会从待复习列表移除。</view>
+    </view>
+
+    <view class="section subject-section">
+      <view class="row-between subject-head">
+        <view>
+          <view class="subject-name">{{lesson.subjectName}}</view>
+          <view class="muted">{{lesson.duration}}</view>
+        </view>
+        <view class="tag">{{lesson.focusItems}}</view>
+      </view>
+
+      <view class="goal-box">
+        <view class="script-label">最终目标</view>
+        <view class="goal-text">{{lesson.finalGoal}}</view>
+      </view>
+
+      <view class="audio-panel" wx:if="{{lesson.audioItems.length > 0}}">
+        <view class="example-title">点一下听发音</view>
+        <view class="audio-list">
+          <button
+            wx:for="{{lesson.audioItems}}"
+            wx:key="label"
+            class="sound-btn"
+            data-src="{{item.src}}"
+            data-label="{{item.label}}"
+            bindtap="playAudio"
+          >
+            ▶ {{item.label}}
+          </button>
+        </view>
+      </view>
+
+      <view class="script-box">
+        <view class="script-label">家长话术</view>
+        <view class="script-text">{{lesson.parentTalk}}</view>
+      </view>
+
+      <view class="guide-box" wx:if="{{lesson.parentGuide.length > 0}}">
+        <view class="example-title">家长怎么带</view>
+        <view class="guide-item" wx:for="{{lesson.parentGuide}}" wx:for-item="guide" wx:key="*this">{{guide}}</view>
+      </view>
+
+      <view class="step-list">
+        <view class="step-item" wx:for="{{lesson.steps}}" wx:for-item="step" wx:key="*this">
+          <view class="step-dot"></view>
+          <view class="step-text">{{step}}</view>
+        </view>
+      </view>
+
+      <view class="example-list">
+        <view class="example-title">可直接这样说</view>
+        <view class="example" wx:for="{{lesson.examples}}" wx:for-item="example" wx:key="*this">{{example}}</view>
+      </view>
+
+      <view class="tip">{{lesson.tips}}</view>
+    </view>
+
+    <view class="bottom-action">
+      <button class="primary-btn" bindtap="startQuiz">进入{{lesson.subjectName}}小测并打卡</button>
+    </view>
+  </block>
+</view>

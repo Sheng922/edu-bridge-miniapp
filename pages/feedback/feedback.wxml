@@ -1,0 +1,59 @@
+<view class="page feedback-page">
+  <view class="section feedback-head">
+    <view class="tag tag-green">家长共创</view>
+    <view class="feedback-title">意见建议</view>
+    <view class="muted">把使用时卡住的地方、孩子的反应、希望增加或删减的内容写下来。</view>
+  </view>
+
+  <view class="section form-section">
+    <view class="field-label">反馈类型</view>
+    <view class="choice-row">
+      <view
+        wx:for="{{typeOptions}}"
+        wx:key="*this"
+        data-type="{{item}}"
+        bindtap="selectType"
+        class="choice {{selectedType === item ? 'choice-active' : ''}}"
+      >
+        {{item}}
+      </view>
+    </view>
+
+    <view class="field-label">整体感受</view>
+    <view class="choice-row">
+      <view
+        wx:for="{{feelingOptions}}"
+        wx:key="*this"
+        data-feeling="{{item}}"
+        bindtap="selectFeeling"
+        class="choice {{selectedFeeling === item ? 'choice-active' : ''}}"
+      >
+        {{item}}
+      </view>
+    </view>
+
+    <view class="field-label">具体建议</view>
+    <textarea
+      class="feedback-textarea"
+      value="{{content}}"
+      maxlength="500"
+      show-confirm-bar="false"
+      placeholder="比如：第3课数学还是偏快；拼音听辨题希望多一点；家长话术哪里不够自然……"
+      bindinput="onContentInput"
+    ></textarea>
+    <view class="counter">{{content.length}} / 500</view>
+
+    <button class="primary-btn submit-btn {{canSubmit ? '' : 'submit-disabled'}}" disabled="{{!canSubmit}}" bindtap="submitFeedback">提交反馈</button>
+  </view>
+
+  <view class="section history-section" wx:if="{{history.length > 0}}">
+    <view class="section-title">最近提交</view>
+    <view class="feedback-row" wx:for="{{history}}" wx:key="id">
+      <view class="row-between">
+        <view class="feedback-type">{{item.type}} · {{item.feeling}}</view>
+        <view class="muted">{{item.createdAt}}</view>
+      </view>
+      <view class="feedback-content">{{item.content}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="page quiz-page">
+  <view class="section quiz-head">
+    <view class="tag tag-green">第{{lesson.day}}课</view>
+    <view class="quiz-title">{{lesson.subjectName}}小测</view>
+    <view class="muted">每题选定后不可更改。答错会进入{{lesson.subjectName}}错题本，下一次本科小测前优先复习。</view>
+  </view>
+
+  <view class="section question-card" wx:for="{{questions}}" wx:key="id" wx:for-index="qIndex">
+    <view class="question-top">
+      <view class="tag">{{qIndex + 1}} / {{total}}</view>
+      <view class="subject-mark">{{item.subjectLabel}}</view>
+    </view>
+    <button class="sound-inline" wx:if="{{item.audioSrc}}" data-src="{{item.audioSrc}}" bindtap="playAudio">▶ 听发音</button>
+    <view class="question-text">{{item.prompt}}</view>
+    <view class="option-list">
+      <view
+        wx:for="{{item.options}}"
+        wx:for-item="option"
+        wx:key="*this"
+        data-qindex="{{qIndex}}"
+        data-option="{{option}}"
+        bindtap="chooseOption"
+        class="option {{item.selected === option ? 'option-selected' : ''}} {{item.selected && option === item.answer ? 'option-correct' : ''}} {{item.selected === option && item.selected !== item.answer ? 'option-wrong' : ''}}"
+      >
+        {{option}}
+      </view>
+    </view>
+    <view class="feedback" wx:if="{{item.selected}}">
+      <view wx:if="{{item.isCorrect}}">答对了：{{item.explain}}</view>
+      <view wx:else>再想想：{{item.explain}}</view>
+    </view>
+  </view>
+
+  <view class="section result-card" wx:if="{{resultShown}}">
+    <view class="result-title">今日已打卡</view>
+    <view class="result-score">{{score}} / {{total}}</view>
+    <view class="muted" wx:if="{{wrongCount > 0}}">有 {{wrongCount}} 道题进入错题本，明天会先复习。</view>
+    <view class="muted" wx:else>全部答对，今天的学习闭环完成。</view>
+    <view class="result-actions">
+      <button class="secondary-btn" bindtap="goHome">回首页</button>
+      <button class="primary-btn" bindtap="goNext">继续下一节</button>
+    </view>
+  </view>
+
+  <view class="bottom-action" wx:if="{{!resultShown}}">
+    <button class="primary-btn" bindtap="submitQuiz">完成小测并打卡</button>
+  </view>
+</view>
